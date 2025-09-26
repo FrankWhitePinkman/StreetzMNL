@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop</title>
+
+  <!-- CSS LINKS -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="shop.css">
+  <link rel="icon" type="image/x-icon" href="./assets/images/favicon.png">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <!-- END NG CSS LINKS -->
+
+</head>
+<body class="loaded">
+
+<!-- NAVBAR PART -->
+<nav class="navbar navbar-expand-lg navbar-light bg-dark navbar-custom fixed-top">
+  <div class="container">
+    <a href="userIndex.html"><img src="./assets/images/smnlLogo.png" alt="Logo" height="60"></a>
+    <button class="navbar-toggler bg-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="userIndex.html">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="userIndex.html#featured-heading">Featured Brands</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="userIndex.html#latest-heading">Latest</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="shop.html">Shop</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#footer">About Us</a>
+        </li>
+      </ul>
+      <div class="dropdown">
+        <span class="navbar-cart-icon-container" id="profileDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+          <a href="#"><img src="./assets/images/people.png" class="navbar-cart-icon" alt="Profile"></a>
+        </span>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="profileDropdown">
+          <li>
+            <a class="dropdown-item" href="index.html">Log Out</a>
+          </li>
+        </ul>
+      </div>
+      <div class="dropdown">
+        <button class="btn btn-secondary dropdown-toggle" type="button" id="cartDropdown" data-bs-toggle="dropdown" aria-expanded="false">
+            <img src="./assets/images/basket.png" alt="Cart" style="width: 30px; height: auto;">
+            <span>Cart</span>
+            <span id="cart-item-count">(0)</span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="cartDropdown" id="cart-items">
+            <li><a class="dropdown-item" href="#">Your cart is empty</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><button class="dropdown-item" id="clear-cart">Clear All</button></li>
+            <li><hr class="dropdown-divider2"></li>
+            <li><button class="dropdown-item" id="checkout">Check Out</button></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+<!-- END NG NAVBAR PART -->
+
+<!-- Checkout Modal -->
+<div class="modal fade" id="receiptModal" tabindex="-1" aria-labelledby="receiptModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+      <div class="modal-content">
+          <div class="modal-body">
+              <ul id="receiptItems" class="list-group mb-3"></ul>
+              <p class="text-end"><strong>Total:</strong> ₱<span id="totalAmount">0.00</span></p>
+
+              <!-- Name Input -->
+              <div class="mb-3">
+                  <label for="customerName" class="form-label"><span class="highlightedText2">*</span>Name</label>
+                  <input type="text" class="form-control" id="customerName" name="customer_name" placeholder="Your full name" required>
+              </div>
+
+              <!-- Address Input -->
+              <div class="mb-3">
+                  <label for="addressCheckout" class="form-label"><span class="highlightedText2">*</span>Address</label>
+                  <input type="text" name="address" class="form-control" id="address" placeholder="Address" required>
+              </div>
+
+              <!-- Zip Code Input -->
+              <div class="mb-3">
+                  <label for="zipCheckout" class="form-label"><span class="highlightedText2">*</span>Zip Code</label>
+                  <input type="text" name="zip" class="form-control" id="Zip" placeholder="Zip Code" required pattern="\d{4}" title="Please enter exactly 4 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 4)" maxlength="4">
+              </div>
+
+              <!-- Phone Input -->
+              <div class="mb-3">
+                  <label for="phoneCheckout" class="form-label"><span class="highlightedText2">*</span>Phone Number</label>
+                  <input type="tel" name="phone" class="form-control" id="phone" placeholder="Phone Number" required pattern="\d{11}" title="Please enter exactly 11 digits" oninput="this.value = this.value.replace(/[^0-9]/g, '')" maxlength="11">
+              </div>
+          </div>
+          <div class="modal-footer">
+              <button type="button" class="btn btn-dark" id="confirmCheckout">Confirm Checkout</button>
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          </div>
+      </div>
+  </div>
+</div>
+
+
+<!-- START OF CATEGORIES -->
+<div id="latest-heading" class="section"></div>
+<div class="container-fluid mt-3 px-5" data-aos="zoom-in">
+  <br><br><br><br><br>
+  <div class="row">
+    <center>
+      <h2 id="texttitleQuote" class="mb-4">WELCOME TO THE SHOP</h2>
+    </center>
+    <div class="btn-group">
+      <button type="button" class="btn btn-dark" onclick="showImages('sports')">Sports</button>
+      <button type="button" class="btn btn-dark" onclick="showImages('casual')">Casual</button>
+      <button type="button" class="btn btn-dark" onclick="showImages('running')">Running</button>
+    </div>
+
+    <div class="latest row mt-3 justify-content-center">
+      <!-- Sports Section -->
+      <div id="sports-images" class="collection-category col-11">
+          <div class="row justify-content-center">
+              <!-- Products will be dynamically inserted here -->
+          </div>
+      </div>
+      
+      <!-- Casual Section -->
+      <div id="casual-images" class="collection-category col-11 d-none">
+          <div class="row justify-content-center">
+              <!-- Products will be dynamically inserted here -->
+          </div>
+      </div>
+
+      <!-- Running Section -->
+      <div id="running-images" class="collection-category col-11 d-none">
+          <div class="row justify-content-center">
+              <!-- Products will be dynamically inserted here -->
+          </div>
+      </div>
+  </div>
+</div>
+</div>
+<!-- END NG WEBSITE CONTENT -->
+
+<br><br><br><br><br>
+
+<!-- PRIVACY POLICY MODAL -->
+<div class="modal fade img-fluid" id="privacyPolicyModal" tabindex="-1" aria-labelledby="privacyPolicyModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <h1 class="mt-4">STREETZMNL PRIVACY POLICY AND COOKIE POLICY</h1>
+                <p class="mt-3">This privacy policy describes the personal data collected or generated (processed) when you interact with STREETZMNL through our websites (“Sites”), digital experiences, mobile applications, stores, events, or one of our other products or services, all of which are part of StreetzMNL’s Platform (“Platform”). It also explains how your personal data is used, shared, and protected, what choices you have relating to your personal data, and how you can contact us.</p>
+                  <ul class="mt-4">
+                    <li><a href="#responsible-processing">WHO is Responsible for the Processing of Your Personal Data?</a></li>
+                    <li><a href="#tools-management">WHAT Personal Data Do We Collect and WHEN?</a></li>
+                    <li><a href="#use-collect-data">TOOLS to Manage What Personal Data We Collect</a></li>
+                    <li><a href="#why-personal-data">WHY and HOW Do We Use Your Personal Data?</a></li>
+                    <li><a href="#share-data">SHARING of Your Personal Data</a></li>
+                    <li><a href="#protect-data">PROTECTION and MANAGEMENT of Your Personal Data</a></li>
+                    <li><a href="#rights-data">YOUR RIGHTS Relating to Your Personal Data</a></li>
+                    <li><a href="#cookies">COOKIES and Pixel Tags</a></li>
+                    <li><a href="#thirdparty">USING StreetzMNL Platform with Third-Party Products and Services</a></li>
+                    <li><a href="#changes-to">CHANGES to Our Privacy Policy</a></li>
+                    <li><a href="#q&a-feedback">QUESTIONS and Feedback</a></li>
+                  </ul>
+                <h2 id="responsible-processing">WHO is Responsible for the Processing of Your Personal Data?</h2>
+                <p>The STREETZMNL entity responsible for the processing of your personal data is StreetzMNL, “our,” “we,” or “us” in this privacy policy.</p>
+                <h2 id="tools-management">WHAT Personal Data Do We Collect and WHEN?</h2>
+                <p>We ask you for certain personal data to provide you with the products or services you request. For example, when you make purchases, contact our consumer services, request to receive communications, create an account, participate in our events or contests, or use our Platform. Additionally, when you request specific services in store, we may ask you to log in to provide services that are then associated with your account (e.g., size, fit, preferences).</p>
+                <p>This personal data includes:</p>
+                  <ul>
+                    <li>Contact details including name, email, telephone number, and shipping and billing address;</li>
+                    <li>Login and account information, including screen name, password, and unique user ID;</li>
+                    <li>Personal details including gender, hometown, date of birth, and purchase history;</li>
+                    <li>Payment or credit card information;</li>
+                    <li>Images, photos, and videos;</li>
+                    <li>Data on physical characteristics, including weight, height, and body measurements (such as estimated stride and shoe/foot measurements or apparel size);</li>
+                    <li>Fitness activity data provided by you or generated through our Platform (time, duration, distance, location, calorie count, pace/stride);</li>
+                    <li>Personal preferences including your wish list as well as marketing and cookie preferences.</li>
+                  </ul>
+                <h2 id="use-collect-data">TOOLS to Manage What Personal Data We Collect</h2>
+                <p>When using our Platform, we also provide in-time notice or obtain consent for certain practices. For example, we will obtain consent to use your location or send push notifications. We may obtain this consent through the Platform or using the standard permissions available on your device.</p>
+                <h2 id="why-personal-data">WHY and HOW Do We Use Your Personal Data?</h2>
+                <p>We use your personal data in the following ways:</p>
+                <h4>To Provide the Features of the Platform and Services You Request:</h4>
+                <p>For example, if you make a purchase on StreetzMNL, we will use the contact information you give us to communicate with you about the purchase.</p>
+                <h4>To Communicate Information about our Products, Services, Events, and for Other Promotional Purposes:</h4>
+                <p>When you consent, we will send you marketing communications about STREETZMNL's products, services, events, and promotions.</p>
+                <h4>Direct Marketing:</h4>
+                <p>We may use your contact details to send you marketing communications about similar STREETZMNL products or services, unless you have opted-out.</p>
+                <h4>To Operate, Improve and Maintain our Business, Products, and Services:</h4>
+                <p>We use the personal data you provide to us to operate our business and improve user experience.</p>
+                <h4>To Protect Our or Others' Rights, Property or Safety:</h4>
+                <p>We may use personal data to prevent, detect, or investigate fraud, abuse, illegal use, violations of our Terms of Use, and to comply with court orders or legal requirements.</p>
+
+
+                <h2 id="share-data">SHARING of Your Personal Data</h2>
+                <h4>StreetzMNL’s's Sharing</h4>
+                <p>StreetzMNL shares your personal data with:</p>
+                  <ul>
+                    <li>StreetzMNL entities for the purposes outlined above.</li>
+                    <li>Service providers processing personal data on STREETZMNL’s behalf, such as payment processors, shipping services, and other technical service providers.</li>
+                    <li>Third-party advertising providers to offer tailored advertising and to improve our services.</li>
+                    <li>Other third parties as necessary to comply with government requests, court orders, or to prevent illegal activities on our Platform.</li>
+                  </ul>
+               
+                <h2 id="protect-data">PROTECTION and MANAGEMENT of Your Personal Data</h2>
+                <p>We use various technical and organizational security measures, including encryption and authentication tools, to maintain the safety of your personal data.</p>
+
+
+                <h2 id="rights-data">YOUR RIGHTS Relating to Your Personal Data</h2>
+                <p>You have the right to request: (i) access to your personal data; (ii) an electronic copy of your personal data (portability) and to have this information transmitted to another company; (iii) correction of your personal data if it is incomplete or inaccurate; or (iv) deletion or restriction of your personal data in certain circumstances provided by applicable law. These rights are not absolute. Where we have obtained your consent for the processing of your personal data, you have the right to withdraw your consent at any time.</p>
+                <p>If you would like to request a copy of your personal data or exercise any of your other rights, please email us at <a href="streetzmnl@gmail.com">privacy@gmail.com</a>.</p>
+
+
+                <h4>Opting Out of Direct Marketing</h4>
+                <p>If you have a STREETZMNL account, you can opt-out of receiving STREETZMNL’s marketing communications by modifying your preferences in the "My Account->Account Settings" section of our Platform. You can also opt-out by modifying your email or SMS subscriptions by clicking on the unsubscribe link or following the opt-out instructions included in the message. You can also contact us using the contact details in the “Question and Feedback” section below.</p>
+
+
+                <h2 id="cookies">COOKIES and Pixel Tags</h2>
+                <p>StreetzMNL collects information, which may include personal data, from your browser when you use our Platform. We use a variety of methods, such as cookies and pixel tags to collect this information, which may include (i) IP address; (ii) unique cookie identifier, cookie information and information on whether your device has software to access certain features; (iii) unique device identifier and device type; (iv) domain, browser type and language, (v) operating system and system settings; (vi) country and time zone; (vii) previously visited websites; (viii) information about your interaction with our Platform such as click behavior, purchases and indicated preferences; and (ix) access times and referring URLs.</p>
+
+
+                <p>Third parties may also collect information via Platform through cookies, third party plug-ins and widgets. These third parties collect data directly from your web browser and the processing of this data is subject to their own privacy policies.</p>
+   
+                <p>We use cookies and pixel tags to track our customers’ usage of the Platform and to understand our customers’ preferences (such as country and language choices). This enables us to provide services to our customers and improve their online experience. We also use cookies and pixel tags to obtain aggregate data about Platform traffic and interaction, to identify trends and obtain statistics so that we can improve our Platform. There are generally three categories of cookies used on our Platform:</p>
+
+
+                <ul>
+                  <li>Functional: These cookies are required for basic site functionality and are therefore always enabled. These include cookies that allow you to be remembered as you explore our Sites within a single session or, if you request, from session to session. They help make the shopping bag and checkout process possible as well as assist in security issues and conforming to regulations.</li>
+                  <li>Performance: These cookies allow us to improve our Sites’ functionality by tracking usage. In some cases, these cookies improve the speed with which we can process your request and allow us to remember site preferences you have selected. Refusing these cookies may result in poorly-tailored recommendations and slow site performance.</li>
+                  <li>Social media and Advertising: Social media cookies offer the possibility to connect you to your social networks and share content from our Platform through social media.  Advertising cookies (of third parties) collect information to help better tailor advertising to your interests, both within and beyond our Platform. In some cases, these cookies involve the processing of your personal data. Refusing these cookies may result in seeing advertising that is not as relevant to you or you not being able to link effectively with Facebook, Twitter, or other social networks and/or not allowing you to share content on social media.</li>
+                </ul>
+
+
+                <p>For a comprehensive and up-to-date summary of every third-party accessing your web browser (through STREETZMNL Platform or otherwise), we recommend installing a web browser plugin built for this purpose.  You can also choose to have your computer warn you each time a cookie is being sent, or you can choose to turn off all cookies. You do this through your browser settings on each browser and device that you use. Each browser is a little different, so look at your browser Help menu to learn the correct way to modify your cookies. If you turn cookies off, you may not have access to many features that make our Platform more efficient and some of our services will not function properly. There are also general resources for opting out of interest-based advertising available on the website of the Digital Advertising Alliance. </p>
+
+
+                <p>Similarly, you can adjust your advertising preferences on your mobile device at the device level.  For example, to adjust your advertising preferences in iOS, visit Settings > Privacy > Advertising > Limit Ad Tracking. To adjust your advertising preferences in Android, visit Settings > Google > Ads > Opt out of interest-based ads.</p>
+
+
+                <h2 id="thirdparty">USING StreetzMNL Platform with Third-Party Products and Services</h2>
+                <p>Our Platform allow you to interact with a wide variety of other digital products and services.  For example, our Platform can integrate with third-party devices for activity tracking, social networks, music streaming services and other digital services.</p>
+                <p>If you choose to connect your STREETZMNL account with a third-party device or account, your privacy rights on third-party platforms will be governed by their respective policies.  For example, if you choose to share your STREETZMNL activity on third-party social media platforms, the policies of those platforms govern the data that resides there. </p>
+                <p>Our Platform may provide links to other (third-party) websites and apps for your convenience or information. Linked sites and apps have their own privacy notices or policies, which we strongly encourage you to review. To the extent any linked websites or apps are not owned or controlled by us, we are not responsible for their content, any use of the websites or apps, or the privacy practices of the websites or apps.</p>
+
+
+                <h2 id="changes-to">CHANGES to Our Privacy Policy</h3>
+                <p>Applicable law and our practices change over time. If we decide to update our privacy policy, we will post the changes on our Platform. If we materially change the way in which we process your personal data, we will provide you with prior notice, or where legally required, request your consent prior to implementing such changes. We strongly encourage you to read our privacy policy and keep yourself informed of our practices.  This privacy policy was last modified in November 11 2022.</p>
+
+
+                <h2 id="q&a-feedback">QUESTIONS and Feedback</h2>
+                <p>For questions or concerns about our privacy policy, please contact us at privacy@streetzmnl.com.</p>
+
+
+                <p class="lastpart">Your personal information will be retained for as long as is necessary to carry out the purposes set out in this privacy policy (unless a longer retention period is required by applicable law). In general, this means that we will keep your personal data for as long as you keep your StreetzMNL account. For personal data related to product purchases, we retain this longer to comply with legal obligations (such as tax and sales laws and for warranty purposes).</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--END NG PRIVACY POLICY MODAL-->
+
+
+<!-- TERMS OF USE MODAL -->
+<div class="modal fade img-fluid" id="termsUseModal" tabindex="-1" aria-labelledby="termsUseModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <h1 class="mt-4">STREETZMNL TERMS OF USE</h1>
+              <p class="mt-3">Date of last revision: June 2022</p>
+              <h4 class="mt-3">PLEASE READ THESE TERMS OF USE (“TERMS”) CAREFULLY BEFORE USING ANY STREETZMNL PLATFORM.</h4>
+
+
+              <p>Welcome to the STREETZMNL community!  You are reading these Terms because you are using a StreetzMNL website, digital experience, social media platform, mobile app, wearable technology, or one of our other products or services, all of which are part of STREETZMNL’s Platform (“Platform”).  You may access the Platform through a computer, mobile phone, tablet, console, or other technology, which we refer to here as a “Device”.  Your carrier's normal rates and fees apply to your Device.</p>
+       
+              <p>These Terms create a legally binding agreement between you and STREETZMNL and its affiliates (which we may refer to as “STREETZMNL,” “we,” “us,” or “our”) regarding your use of the Platform. Please review our List of Local Entities for the name of the STREETZMNL entity responsible for providing the Platform to you and the appropriate contact information. A few important points:</p>
+
+
+              <h4>1. GROUND RULES</h4>
+              <p>Eligibility: You are eligible to use the Platform only if you are of legal age in the Philippines or have consent from your parent or guardian. Age restrictions may apply to specific Platform services in the Philippines.</p>
+              <P>Rules for Registration: When registering for an account, you must:</P>
+       
+                <ul>
+                  <li>Be True:  Provide accurate and current registration information.</li>
+                  <li>Be You:  Keep your registration personal. Do not register for more than one STREETZMNL account or transfer your account.</li>
+                  <li>Be Secure:  Keep your username, password, and other credentials secure.</li>
+                  <li>Be Responsible:  Inform STREETZMNL immediately of any unauthorized use of your account. You are responsible for all activity under your account.</li>
+                </ul>
+
+
+              <h4>2.  OWNERSHIP OF CONTENT</h4>
+              <p>Except for User Content (defined below), all content on the Platform—including text, software, scripts, code, designs, graphics, photos, sounds, music, videos, applications, interactive features, articles, and more— is owned by STREETZMNL or licensed by others. STREETZMNL reserves all rights not expressly described in these Terms.</p>
+              <p>Trademarks: All trademarks (e.g., the STREETZMNL name) are owned or licensed by STREETZMNL. You do not acquire any rights to these trademarks by using the Platform.</p>
+              <p>Content Use License: STREETZMNL grants you a limited, non-transferable, non-sublicensable license to access and use the content available through the Platform solely for personal, non-commercial use.</p>
+
+
+              <h4>3.  POSTING CONTENT ON THE PLATFORM</h4>
+              <p>User Content License: When you post photos, videos, or comments (User Content), you grant STREETZMNL a non-exclusive, royalty-free license to use it for any purpose, including commercial use.</p>
+              <p>License to Use Feedback and Ideas: Any comments, feedback, or ideas you share with STREETZMNL are on a non-confidential basis, and STREETZMNL has a perpetual, worldwide license to use them for any purpose.</p>
+
+
+              <h4>4.  USER CODE OF CONDUCT</h4>
+              <p>To maintain a safe and respectful environment, please follow these rules:</p>
+
+
+                <ul>
+                  <li>Be Original.  Only post User Content you have the rights to share.</li>
+                  <li>Be Safe.  Do not post harmful content or disrupt the Platform’s functionality.</li>
+                  <li>Be Personal.  Do not post personal information or commercial content.</li>
+                  <li>Be Appropriate. Do not post illegal, malicious, or inappropriate content. STREETZMNL has the right to remove content but is not obligated to do so.</li>
+                  <li>Be Yourself.  Do not impersonate others.</li>
+                  <li>HAVE FUN! Please enjoy your experience on STREETZMNL and respect the community.</li>
+                </ul>
+
+
+              <h6 id="lastpart">Thanks for reading.  Please enjoy our community!</h6>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--END NG TERMS OF USE MODAL-->
+
+
+<!-- FEEDBACK MODAL -->
+<div class="modal fade img-fluid" id="feedbackModal" tabindex="-1" aria-labelledby="feedbackModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <form id="contactUsForm">
+              <center>
+                <h1><span class ="highlightedText">FEEDBACK</h1>  
+                <p>We would like to hear your thoughts about our website!</p>
+              </center>
+              <br>
+              <div class="row">
+                <div class="col-md-6">
+                  <label for="firstName" class="form-label"><span class ="highlightedText2">*</span> First Name</label>
+                  <input type="text" class="form-control" id="firstName2" placeholder="First Name">
+                  <br>
+                  <label for="email" class="form-label"><span class ="highlightedText2">*</span> Email</label>
+                  <input type="text" class="form-control" id="email2" placeholder="Email">
+                  <br>
+                </div>
+                <div class="col-md-6">
+                  <label for="lastName" class="form-label"><span class ="highlightedText2">*</span> Last Name</label>
+                  <input type="text" class="form-control" id="lastName2" placeholder="Last Name">
+                  <br>
+                  <label for="gender" class="form-label"><span class ="highlightedText2">*</span> Rate Us</label>
+                  <div class="rating">
+                    <input type="radio" name="rating" id="star5" value="5">
+                    <label for="star5"><i class="fas fa-star"></i></label>
+                    <input type="radio" name="rating" id="star4" value="4">
+                    <label for="star4"><i class="fas fa-star"></i></label>
+                    <input type="radio" name="rating" id="star3" value="3">
+                    <label for="star3"><i class="fas fa-star"></i></label>
+                    <input type="radio" name="rating" id="star2" value="2">
+                    <label for="star2"><i class="fas fa-star"></i></label>
+                    <input type="radio" name="rating" id="star1" value="1" checked>
+                    <label for="star1"><i class="fas fa-star"></i></label>
+                  </div>
+                </div>
+              </div>
+              <br>
+              <p>Write your <span class ="highlightedText">Comments</span> or <span class ="highlightedText">Feedback</span> about our Website!</p>
+              <textarea class="form-control" id="comment2" rows="3" style="resize: none;"></textarea>
+              <br>
+              <center>
+                <button type="button" class="btn btn-dark submit" onclick="sendFeedback()">Submit</button>
+                <button type="reset" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+              </center>
+              <br>
+              <br>
+            </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END FEEDBACK MODAL -->
+
+<!-- HELP MODAL -->
+<div class="modal fade img-fluid" id="helpModal" tabindex="-1" aria-labelledby="helpModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <center>
+                <h1 class="mt-4">HELP</h1>
+              </center>  
+                <br>
+                <p>If you need assistance, we are here to help! Around the footer page you’ll find multiple ways to get support or find the answers you're looking for: Delivery, Returns, Terms of Sale, Terms of Use, and StreetzMNL Policy</p>
+
+                      <div class="contact-container">
+                        <div class="contact-item">
+                            <img src="./assets/images/comment.png" alt="Chat Icon">
+                            <h3>Chat with us</h3>
+                            <p>6:00 - 23:59</p>
+                            <p>7 days a week</p>
+                        </div>
+                
+                        <div class="contact-item">
+                            <img src="./assets/images/phone-call.png" alt="Call Icon">
+                            <h3>Call us</h3>
+                            <p>0969-696-6969</p>
+                            <p>Products & Orders: 06:00 - 23:59, 7 days a week</p>
+                            <p>Company Info & Enquiries: 10:00 - 19:00, Monday - Friday</p>
+                        </div>
+                
+                        <div class="contact-item">
+                            <img src="./assets/images/location.png" alt="Store Icon">
+                            <h3>Find a Store</h3>
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#contactUsModal">Find a Store</a>
+                        </div>
+                    </div>
+                  <br><br><br>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--END NG HELP MODAL-->
+
+<!-- DELIVERY MODAL -->
+<div class="modal fade img-fluid" id="deliveryModal" tabindex="-1" aria-labelledby="deliveryLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <center>
+                <h1 id="deliveryLine" class="textReturns">DELIVERY OPTIONS</h1>
+              </center>
+                <br>
+
+                <p id="textReturns ">What are StreetzMNL’s delivery options?</p>
+                <p>During checkout, we'll provide an estimated delivery date.</p>
+                
+                <h4>DELIVER TO STORE</h4>
+                <p id="nospaceTop">You can have your order delivered to a nearby StreetzMNL store for pick-up. Learn more about our deliver-to-store service.</p>
+                
+                <p id="textReturns">ADDITIONAL INFORMATION</p>
+          
+                <ul>
+                  <li>Orders are processed Monday–Friday, except for national holidays. Be aware that orders may experience longer processing and delivery times during holidays.</li>
+                  <br>
+                  <li>Orders can't be delivered to PO boxes, re-shippers or package-forwarding services.</li>
+                  <br>
+                  <li>Orders can't be delivered to addresses outside the country or region where they were placed as we are only in Philippines.</li>
+                  <br>
+                  <li>StreetzMNL By You orders arrive in two to six weeks—standard delivery times do not apply.</li>
+                  <br>
+                </ul>
+          
+                <div class="faq-section">
+                  <p>FAQs</p>
+          
+                <div class="faq">
+                    <div class="question" onclick="toggleAnswer(this)">
+                        <span>How can I track my order?</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="answer">
+                        Once your order ships, you'll receive an estimated delivery date via email, which you can use to monitor the status of your delivery.
+                    </div>
+                </div>
+          
+                <div class="faq">
+                    <div class="question" onclick="toggleAnswer(this)">
+                        <span>Do you offer international shipping?</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="answer">
+                        Currently, StreetzMNL only ships within the country. We do not offer international shipping at this time.
+                    </div>
+                </div>
+          
+                <div class="faq">
+                    <div class="question" onclick="toggleAnswer(this)">
+                        <span>Can I change my delivery address after placing an order?</span>
+                        <span class="icon">▼</span>
+                    </div>
+                    <div class="answer">
+                        Unfortunately, once your order has been processed and shipped, we are unable to change the delivery address.
+                    </div>
+                </div>
+                <br><br><br>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--END NG DELIVERY MODAL-->
+
+<!-- RETURNS MODAL -->
+<div class="modal fade img-fluid" id="returnsModal" tabindex="-1" aria-labelledby="returnsLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <center>
+                <h1>RETURNS</h1>
+              </center>  
+                <br>
+           
+                <p>What is StreetzMNL's returns policy?</p>
+                <p>Strictly NO REFUNDS Policy, so choose carefully before buying.</p>
+   
+                </div>
+              </div>
+            </div>
+            <br><br><br>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--END RETURNS MODAL-->
+
+<!-- TERMS OF SALE MODAL -->
+<div class="modal fade img-fluid" id="termsSaleModal" tabindex="-1" aria-labelledby="termsSaleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <center>
+                <h1  id="returnLine" class="textReturns">TERMS OF SALE</h1>
+              </center>  
+                <br>
+                <p>This page outlines the terms and conditions ("Terms") under which we ("StreetzMNL", "we", "our", or "us") sell products ("Products") exclusively in the Philippines through our platform ("our site"). By purchasing products through our site, you agree to these Terms.</p>
+
+
+                <h5>1. INFORMATION ABOUT US</h5>
+                <p>1.1 &nbsp;&nbsp; StreetzMNL is a footwear-focused platform operating within the Philippines.</p>
+                <p>1.2 &nbsp;&nbsp; Contacting Us</p>
+                <div class="contact-section">
+                  <p>1.2.1 &nbsp;&nbsp; If you wish to contact us for any other reason, including because you have a complaint, please do so by e-mailing us at <a href="mmjbunag@tip.edu.ph">mmjbunag@tip.edu.ph</a>.</p>
+                  <p>1.2.2 &nbsp;&nbsp; If we have to contact you or give you notice in writing, we will do so by e-mail or by post to the address you provide to us in your order.</p>
+                </div>
+
+
+                <br>
+                <h5>2. HOW THE CONTRACT IS FORMED BETWEEN YOU AND US</h5>
+                <p>2.1 &nbsp;&nbsp; By placing an order, you agree that your transaction is directly with StreetzMNL.</p>
+                <p>2.2 &nbsp;&nbsp; After placing an order, you will receive an email confirming receipt of your order. The contract between us is formed when we send you an order confirmation email.</p>
+                <p>2.3 &nbsp;&nbsp; If a product is unavailable or cannot be fulfilled (e.g., out of stock or pricing error), we will inform you and refund any payments made as promptly as possible without further liability.</p>
+                <p>2.4 &nbsp;&nbsp; Orders are intended for personal, non-commercial use only. Bulk orders for resale purposes are strictly prohibited. </p>
+               
+                <br>
+                <h5>3. TERMS OF USE OF OUR SITE</h5>
+                <p>3.1 &nbsp;&nbsp; Access to and use of our site is governed by these Terms. By using our site, you agree to comply with them.</p>
+                <p>3.2 &nbsp;&nbsp; We reserve the right to update or amend the content, layout, or availability of our site at any time without prior notice.</p>
+                <p>3.3 &nbsp;&nbsp; Access to certain features or areas of the site may be restricted, and minors (under 18 years) may only use the site with the consent and supervision of a parent or guardian.</p>
+ 
+                <br>
+                <h5>4. PRICING</h5>
+                <p>4.1 &nbsp;&nbsp; Prices displayed are in Philippine Peso (PHP).</p>
+                <p>4.2 &nbsp;&nbsp; Payments must be made through offline methods.</p>
+
+
+                <br><br><br>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- CONTACT US MODAL -->
+<div class="modal fade img-fluid" id="contactUsModal" tabindex="-1" aria-labelledby="contactUsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-6">
+              <h2 id="texttitleQuote2">Contact Us</h2>
+              <br><br>
+              <p><strong>Phone Number:</strong> 0969-696-6969</p>
+              <p><strong>Email:</strong> streetzmnl@gmail.com</p>
+              <br><br>
+
+              <p><strong>Address:</strong> HXRM+4G2, Natividad Almeda-Lopez corner A. Villegas and, San Marcelino St, Ermita, Manila, Metro Manila</p>
+              
+            </div>
+            <div class="col-md-6">
+              <h5>Our Location</h5>
+              <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d247279.40253016172!2d120.78174043784661!3d14.442103504628696!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397cb209479aa11%3A0x872db4487b1bb367!2sSM%20City%20Manila!5e0!3m2!1sen!2sph!4v1728658794598!5m2!1sen!2sph" width="350" height="300" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer bg-dark">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- END NG CONTACT US MODAL -->
+
+<!-- MEET THE DEVELOPERS MODAL -->
+<div class="modal fade img-fluid" id="meetDevelopersModal" tabindex="-1" aria-labelledby="meetDevelopersModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg">
+    <div class="modal-content">
+      <div class="modal-body">
+        <div class="container-fluid">
+          <div class="col-md-12">
+
+            <div class="container" data-aos="zoom-in">
+              <div class="my-5">
+                <div class="row text-center">
+                  <div class="col-md-12">
+                    <h2 id="texttitleQuote">MEET THE DEVELOPERS</h2>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br>
+
+            <div class="container" data-aos="zoom-in">
+              <div class="my-5">
+                <div class="row text-center">
+                  <div class="col-md-12">
+                    <img src="./assets/images/Edrian.png" class="img-fluid profile-img rounded-circle">
+                    <h1>Edrian Paul A. Dariguez</h1>
+                    <p>_____________________________________________________________________</p>
+                    <p>Edrian Paul A. Dariguez is a motivated and forward-thinking individual with a strong determination to not only complete his college education but also thrive in the field of programming. He embraces challenges as stepping stones for personal and professional growth, using his resilience to push through any hurdles. With a deep-rooted passion for technology, Edrian constantly seeks to expand his knowledge and fine-tune his abilities. His ultimate goal is to make a lasting impact in the tech world, particularly with his ongoing project—a program for his shoe shop. His commitment to learning and creativity sets him apart as he works toward shaping a successful future.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br><br><br>
+
+            <div class="container" data-aos="zoom-in">
+              <div class="my-5">
+                <div class="row text-center">
+                  <div class="col-md-12">
+                    <img src="./assets/images/Mick.png" class="img-fluid profile-img rounded-circle">
+                    <h1>Mick Joemer C. Bunag</h1>
+                    <p>_____________________________________________________________________</p>
+                    <p>Mick Joemer C. Bunag is a determined individual with a steadfast dream to not only complete his college education but also to excel in the field of programming. Despite facing various challenges along the way, Mick remains unwavering in his commitment to achieving his goals. His passion for programming fuels his drive to learn and grow, and he is dedicated to acquiring the necessary skills and knowledge to succeed in the tech industry.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br><br><br>
+
+            <div class="container" data-aos="zoom-in">
+              <div class="my-5">
+                <div class="row text-center">
+                  <div class="col-md-12">
+                    <img src="./assets/images/Marc.png" class="img-fluid profile-img rounded-circle">
+                    <h1>Marc Lorenz M. Santiago</h1>
+                    <p>_____________________________________________________________________</p>
+                    <p>Marc Lorenz M. Santiago is a dedicated and ambitious individual, with a clear vision to not only complete his college journey but also to excel in the realm of programming. He views challenges as opportunities for growth, and his resilience has played a crucial role in overcoming the obstacles he encounters. Driven by a profound passion for technology, Marc continually strives to enhance his knowledge and refine his skills, aiming to make a meaningful impact in the tech industry. His commitment to learning and innovation distinguishes him as he progresses toward a successful future, particularly in developing his shoe shop program.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br><br><br>
+
+            <div class="container" data-aos="zoom-in">
+              <div class="my-5">
+                <div class="row text-center">
+                  <div class="col-md-12">
+                    <img src="./assets/images/Vonn.png" class="img-fluid profile-img rounded-circle">
+                    <h1>Vonn Kaile T. Gonzales</h1>
+                    <p>_____________________________________________________________________</p>
+                    <p>Vonn Kaile T. Gonzales is a driven and ambitious individual, with a clear vision to not only complete his college journey but to stand out in the world of programming. He embraces challenges as opportunities for growth, and his resilience has been a key factor in overcoming obstacles along the way. Fueled by a deep passion for technology, Vonn is constantly pushing himself to expand his knowledge and sharpen his skills, all with the goal of making a lasting impact in the tech industry. His commitment to learning and innovation sets him apart as he works toward a successful future.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br><br><br>
+
+            <div class="container" data-aos="zoom-in">
+              <div class="my-5">
+                <div class="row text-center">
+                  <div class="col-md-12">
+                    <img src="./assets/images/Kurt.png" class="img-fluid profile-img rounded-circle">
+                    <h1>Kurt Ian L. Bayoneta</h1>
+                    <p>_____________________________________________________________________</p>
+                    <p>Kurt Ian L. Bayoneta is a dedicated and skilled website developer with a strong focus on creating user-friendly, responsive, and visually appealing websites. With expertise in HTML, CSS, JavaScript, and popular frameworks like Bootstrap, Kurt designs and builds functional web applications tailored to meet client needs. His experience ranges from developing login systems and dynamic forms to integrating third-party services and creating tools such as calculators and custom user dashboards. Kurt is passionate about delivering high-quality web experiences that enhance user engagement and support business goals.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <br><br><br>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!--END NG MEET THE DEVELOPERS MODAL-->
+
+<!-- START FOOTER -->
+<div id="footer" class="section"></div>
+<footer class="bg-dark text-white py-4">
+  <div class="container-fluid">
+    <div class="row">
+      <div class="col-md-5 footer-links">
+        <div class="row">
+          <div class="col-md-6">
+            <h5><a href="#" data-bs-toggle="modal" data-bs-target="#contactUsModal" style="color: white; text-decoration: none;">Contact Us</a></h5>
+            <br>
+            <ul class="list-unstyled">
+              <li><a href="" data-bs-toggle="modal" data-bs-target="#feedbackModal">Send Us Feedback</a></li>
+              <li><a href="" data-bs-toggle="modal" data-bs-target="#meetDevelopersModal">Meet the Developers</a></li>
+            </ul>
+          </div>
+          <div class="col-md-6">
+            <ul class="list-unstyled">
+              <br><br><br><br><br><br><br>
+              <li><a href="" data-bs-toggle="modal" data-bs-target="#helpModal">Help</a></li>
+              <li><a href="" data-bs-toggle="modal" data-bs-target="#deliveryModal">Delivery</a></li>
+              <li><a href="" data-bs-toggle="modal" data-bs-target="#returnsModal">Returns</a></li>
+              <br>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom d-flex justify-content-start align-items-center">
+          <p>&copy; 2024 StreetzMNL, Inc. All rights reserved</p>
+          <a href="" data-bs-toggle="modal" data-bs-target="#termsSaleModal">Terms of Sale</a>
+          <a href="" data-bs-toggle="modal" data-bs-target="#termsUseModal">Terms of Use</a>
+          <a href="" data-bs-toggle="modal" data-bs-target="#privacyPolicyModal">StreetzMNL Policy</a>
+          <br><br><br><br><br><br><br><br>
+        </div>
+      </div>
+      <div class="col-md-6 text-md-end footer-socials">
+        <h5 class="footerH5First">Follow Us</h5>
+        <a href="https://www.facebook.com/streetzmnl" class="social-icon"><img src="./assets/images/facebook.png" alt="Facebook Icon" width="30"></a>
+        <a href="https://www.instagram.com/streetzmnl2024" class="social-icon"><img src="./assets/images/instagram.png" alt="Instagram Icon" width="30"></a>
+        <a href="https://www.youtube.com/channel/UC2YnbKJ2FGUZ40Sk1mDltUw" class="social-icon"><img src="./assets/images/youtube.png" alt="YouTube Icon" width="30"></a>
+      </div>
+    </div>
+  </div>
+</footer>
+<!--END NG FOOTER-->
+
+<!-- SCRIPT LINKS -->
+<script src="script.js"></script>
+<script src="shop.js"></script>
+<script src="feedback.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+<script src="https://kit.fontawesome.com/850a6f41ca.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  AOS.init();
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  loadProducts('sports', 'sports-images');
+  loadProducts('casual', 'casual-images');
+  loadProducts('running', 'running-images');
+});
+
+function loadProducts(category, containerId) {
+    fetch(`getProducts.php?category=${category}`)
+        .then(response => response.json())
+        .then(data => {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            data.forEach(product => {
+                container.innerHTML += `
+                    <div class="bginfo">
+                        <div class="row">
+                            <div class="col-sm-2 col-md-2 latest-item">
+                                <img src="${product.image}" alt="${product.name}" class="shoe-image">
+                                <div class="collection-name">
+                                    <h5>${product.name}</h5>
+                                </div>
+                            </div>
+                            <div class="col-sm-3 col-md-8">
+                                <div class="details-box">
+                                    <div class="text-end">
+                                        <button class="add-to-cart-btn">
+                                          <span class="add-to-cart-text">Add to Cart</span>
+                                            <img src="./assets/images/whitecart2.png" alt="Add to Cart" class="cart-icon">
+                                            
+                                        </button>
+                                    </div>
+                                    <h6>Product Details:</h6>
+                                    <p>${product.description}</p>
+                                    <p>Price: ₱${product.price}</p>
+                                    <div class="small-label-container">
+                                        <label for="size" class="small-label">Size:</label>
+                                        <select class="form-select d-inline-block size" style="width: auto;">
+                                            <option value="8">8</option>
+                                            <option value="9">9</option>
+                                            <option value="10">10</option>
+                                            <option value="11">11</option>
+                                        </select>
+                                        <br>
+                                        <label for="quantity" class="small-label">Quantity:</label>
+                                        <input type="number" class="form-control d-inline-block quantity" style="width: auto;" min="1" max="99" value="1">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+            bindAddToCartEvent();
+        })
+        .catch(error => console.error("Error loading products:", error));
+}
+$(document).ready(function() {
+    loadProducts();
+});
+</script>
+<!-- END NG SCRIPT LINKS -->
+
+</body>
+</html>
